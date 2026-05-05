@@ -1,5 +1,63 @@
 ### Лабораторная работа1 :изучение утилит для разработки проектов
 
+### Tutorial
+### 1.Настройка переменных окружения
+
+```bash
+export GITHUB_USERNAME=qNetayS
+export GIST_TOKEN=<сохраненный_токен>
+alias edit=nano
+```
+### 2.Настройка переменных окружения
+```
+mkdir -p ${GITHUB_USERNAME}/workspace
+cd ${GITHUB_USERNAME}/workspace
+pwd
+cd ..
+pwd
+
+mkdir -p workspace/tasks/
+mkdir -p workspace/projects/
+mkdir -p workspace/reports/
+cd workspace
+```
+Результат:
+созданы струкуры:
+qNetayS/workspace/tasks/
+qNetayS/workspace/projects/
+qNetayS/workspace/reports/
+
+### 3.Установка Node.js
+```
+wget https://nodejs.org/dist/v6.11.5/node-v6.11.5-linux-x64.tar.xz
+tar -xf node-v6.11.5-linux-x64.tar.xz
+rm -rf node-v6.11.5-linux-x64.tar.xz
+mv node-v6.11.5-linux-x64 node
+```
+### 4.Добавление Node.js в PATH
+```
+ls node/bin
+echo ${PATH}
+export PATH=${PATH}:`pwd`/node/bin
+echo ${PATH}
+```
+### 5.Создание скрипта активации окружения
+```
+mkdir scripts
+cat > scripts/activate<<EOF
+export PATH=\${PATH}:`pwd`/node/bin
+EOF
+source scripts/activate
+```
+### 6.Установка утилиты gist
+```
+gem install gist
+```
+### 7.Сохраниение токена для gist
+```
+(umask 0077 && echo ${GIST_TOKEN} > ~/.gist)
+```
+Результат: токен сохранен с правами 600
 ### 1. Скачивание библиотек boost c помощью wget
 
 ```shell
